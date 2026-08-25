@@ -1,0 +1,12 @@
+/bin/
+
+# Never commit environment files. Chapter 28 has you create .env.staging with a
+# database URL in it; chapter 29 teaches that a secret in git is a secret you have
+# already lost. This repo is PUBLIC.
+.env
+.env.*
+!.env.example
+
+# Local build/test artefacts
+coverage.out
+*.test

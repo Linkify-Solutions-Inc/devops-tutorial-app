@@ -1,0 +1,37 @@
+# Local development backing services: Postgres and Redis.
+# Bring them up, then run the app natively against them:
+#   docker compose up -d postgres redis
+#   make run        # go run ./cmd/api — reads DATABASE_URL / REDIS_ADDR from your environment
+#
+# Containerizing the app (a production Dockerfile) and wiring up CI/CD, image publishing and
+# deployment are yours to build. That is the course.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: devops
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d devops"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
